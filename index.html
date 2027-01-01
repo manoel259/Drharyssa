@@ -159,11 +159,13 @@ h2{font-size:clamp(2.1rem,4.6vw,3.2rem);margin-top:.9rem}
 .quote footer{margin-top:auto;font-size:.86rem;color:var(--muted);font-weight:700}
 .tag{display:inline-block;background:var(--bg2);border:1px dashed var(--gold);color:var(--gold);border-radius:999px;padding:.3rem .85rem;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.4rem}
 /* LOCATION */
-.loc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:stretch}
-.map-ph{border:1.5px dashed var(--gold);border-radius:22px;min-height:320px;display:grid;place-items:center;text-align:center;padding:2rem;background:repeating-linear-gradient(45deg,transparent 0 18px,color-mix(in srgb,var(--line) 35%,transparent) 18px 19px),var(--surface)}
-.map-ph .pin{font-size:2.4rem}
-.map-ph b{font-family:"Cormorant Garamond",serif;font-size:1.6rem;display:block;margin-top:.4rem}
-.map-ph span{color:var(--muted);font-size:.94rem;max-width:22rem;display:block;margin:.4rem auto 0}
+.loc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.map-card{margin:0}
+.map-frame{border:1.5px solid var(--gold);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface);padding:10px}
+.map-frame iframe{display:block;width:100%;height:340px;border:0;border-radius:14px;filter:sepia(.16) saturate(.88) brightness(.985)}
+.map-caption{margin:.95rem .2rem 0;color:var(--muted);font-size:.95rem}
+.map-caption b{color:var(--ink);font-size:1.02rem}
+.map-caption a{font-weight:800;color:var(--gold);text-decoration:none;padding:.4rem 0;display:inline-block}
 .info-row{display:flex;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
 .info-row .ic{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:1.15rem;background:var(--surface)}
 .info-row b{display:block}
@@ -397,14 +399,18 @@ footer.site{padding:2.6rem 0 7.5rem;color:var(--muted);font-size:.9rem}
       <div class="sec-head reveal">
         <div class="eyebrow">Onde e quando</div>
         <h2>Localização <em>& horários</em></h2>
-        <p>Na versão final, aqui entram o endereço do consultório com mapa interativo e os dias e horários de atendimento — para a paciente chegar sem precisar perguntar.</p>
+        <p>O consultório fica na <b style="color:var(--ink)">Rua Alísio Cavalcante, nº 170 — Jardim São Paulo, Recife/PE</b>. Veja no mapa e toque em “como chegar” para traçar a rota até lá.</p>
       </div>
       <div class="loc-grid">
-        <div class="map-ph reveal" role="img" aria-label="Espaço reservado para o mapa do consultório">
-          <div><div class="pin">📍</div><b>Mapa do consultório</b><span>Endereço completo e botão “como chegar” entram aqui na versão final da página.</span></div>
-        </div>
+        <figure class="map-card reveal">
+          <div class="map-frame">
+            <iframe src="https://www.google.com/maps?q=Rua%20Al%C3%ADsio%20Cavalcante%2C%20170%20-%20Jardim%20S%C3%A3o%20Paulo%2C%20Recife%20-%20PE&amp;output=embed" title="Mapa do Google Maps com a localização do consultório da Dra. Haryssa Guimarães: Rua Alísio Cavalcante, nº 170, Jardim São Paulo, Recife/PE" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <figcaption class="map-caption"><b>📍 Rua Alísio Cavalcante, nº 170</b><br>Jardim São Paulo · Recife/PE<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Al%C3%ADsio%20Cavalcante%2C%20170%20-%20Jardim%20S%C3%A3o%20Paulo%2C%20Recife%20-%20PE" target="_blank" rel="noopener">Abrir no Google Maps / Como chegar →</a></figcaption>
+        </figure>
         <div class="reveal">
-          <div class="info-row"><span class="ic">🗓️</span><div><b>Horários de atendimento</b><span>A preencher — ex.: segunda a sexta, com hora marcada.</span></div></div>
+          <div class="info-row"><span class="ic">📍</span><div><b>Endereço do consultório</b><span>Rua Alísio Cavalcante, nº 170<br>Jardim São Paulo · Recife/PE</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Al%C3%ADsio%20Cavalcante%2C%20170%20-%20Jardim%20S%C3%A3o%20Paulo%2C%20Recife%20-%20PE" target="_blank" rel="noopener">Como chegar →</a></div></div>
+          <div class="info-row"><span class="ic">🗓️</span><div><b>Horários de atendimento</b><span>Horários a confirmar — atendimento com hora marcada. Chame no WhatsApp para ver a disponibilidade.</span></div></div>
           <div class="info-row"><span class="ic">💬</span><div><b>WhatsApp para agendamento</b><span>Resposta em horário comercial.</span><br><a href="#" data-wa="Olá, Dra. Haryssa! Gostaria de agendar uma consulta. Pode me passar os horários disponíveis?" target="_blank" rel="noopener">Chamar agora →</a></div></div>
           <div class="info-row"><span class="ic">📷</span><div><b>Instagram</b><span>Bastidores, resultados e dicas de cuidado.</span><br><a href="https://www.instagram.com/draharyssagfeliciano" target="_blank" rel="noopener">@draharyssagfeliciano →</a></div></div>
         </div>
@@ -467,7 +473,7 @@ footer.site{padding:2.6rem 0 7.5rem;color:var(--muted);font-size:.9rem}
         <a href="https://www.instagram.com/draharyssagfeliciano" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
-    <p class="demo-note"><b>Sobre esta página:</b> é um modelo de demonstração, criado para apresentar a proposta de um site próprio para a Dra. Haryssa — reunindo, num só endereço com o nome dela, os serviços e informações que hoje estão na página de links. As fotos da capa, as fotos de Odontologia Clínica e de Harmonização Orofacial e o vídeo sobre envelhecimento facial e planejamento em harmonização já são reais, da doutora e da marca dela; os depoimentos são exemplos: na versão final, entram as fotos do consultório, o endereço com mapa, os horários e as avaliações verdadeiras das pacientes.</p>
+    <p class="demo-note"><b>Sobre esta página:</b> é um modelo de demonstração, criado para apresentar a proposta de um site próprio para a Dra. Haryssa — reunindo, num só endereço com o nome dela, os serviços e informações que hoje estão na página de links. As fotos da capa, as fotos de Odontologia Clínica e de Harmonização Orofacial o vídeo sobre envelhecimento facial e planejamento em harmonização e o endereço com o mapa já são reais, da doutora e da marca dela; os depoimentos são exemplos: na versão final, entram as fotos do consultório, os horários confirmados e as avaliações verdadeiras das pacientes.</p>
   </div>
 </footer>
 
@@ -560,9 +566,13 @@ tabs.forEach(function(t){
 renderArea("clinica");
 
 /* Carrossel de pôsteres da capa: passa sozinho a cada 4 segundos,
-   inclusive no celular. Toque, foco, hover simulado e deslize NUNCA
-   pausam o giro de forma permanente: qualquer interação só reinicia
-   a contagem, e a próxima troca automática acontece 4s depois.
+   igual no computador e no celular. Mouse parado sobre a foto e foco
+   NUNCA pausam nem reiniciam o giro; setinhas, pontinhos e deslize
+   só reiniciam a contagem, e a próxima troca automática acontece 4s
+   depois. Um prazo final acompanha o relógio de 4s: se o navegador
+   do computador atrasar ou limitar os timers (aba em segundo plano,
+   economia de energia), a troca atrasada acontece assim que a página
+   volta a ser vista — sem travar numa foto só.
    A única exceção é quem prefere movimento reduzido no sistema. */
 (function(){
   var carousel = document.getElementById("poster-carousel");
@@ -571,7 +581,7 @@ renderArea("clinica");
   var slides = carousel.querySelectorAll(".poster-slide");
   var dotsBox = carousel.querySelector(".poster-dots");
   var dots = [];
-  var current = 0, timer = null;
+  var current = 0, timer = null, nextSwapAt = 0;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   var INTERVAL = 4000;
 
@@ -597,14 +607,32 @@ renderArea("clinica");
       else d.removeAttribute("aria-current");
     });
   }
+  function advance(){
+    goTo(current + 1);
+    nextSwapAt = Date.now() + INTERVAL;
+  }
   function restart(){
     if (timer){ clearInterval(timer); timer = null; }
     if (reduced.matches) return;
-    timer = setInterval(function(){ goTo(current + 1); }, INTERVAL);
+    nextSwapAt = Date.now() + INTERVAL;
+    timer = setInterval(advance, INTERVAL);
+  }
+  /* Ao voltar para a página/janela: se a troca já venceu enquanto o
+     navegador segurava os timers, ela acontece na hora e a contagem
+     recomeça; se o relógio tinha parado, ele recomeça. Nunca trava. */
+  function resume(){
+    if (reduced.matches) return;
+    if (!timer){ restart(); return; }
+    if (Date.now() >= nextSwapAt){ advance(); restart(); }
   }
 
   carousel.querySelector(".poster-prev").addEventListener("click", function(){ goTo(current - 1); restart(); });
   carousel.querySelector(".poster-next").addEventListener("click", function(){ goTo(current + 1); restart(); });
+
+  /* No computador, passar ou deixar o mouse sobre a foto — e o foco
+     nas setinhas/pontinhos — não pausa nem reinicia nada: o giro
+     segue sozinho a cada 4s mesmo com o mouse parado ali. Só as
+     setinhas, os pontinhos e o deslize reiniciam a contagem. */
 
   var touchX = null;
   frame.addEventListener("touchstart", function(e){ touchX = e.changedTouches[0].clientX; }, { passive: true });
@@ -618,8 +646,9 @@ renderArea("clinica");
 
   /* Ao voltar para a aba/página, garante um giro novo e ativo. */
   document.addEventListener("visibilitychange", function(){
-    if (!document.hidden) restart();
+    if (!document.hidden) resume();
   });
+  window.addEventListener("focus", resume);
   window.addEventListener("pageshow", restart);
   if (reduced.addEventListener) reduced.addEventListener("change", restart);
   goTo(0);
